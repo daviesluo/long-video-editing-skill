@@ -1,0 +1,15 @@
+{
+  "pace_wpm": 150,
+  "minutes": [15, 26],
+  "chapter_minutes": 3.5,
+  "presenter_frames": ["CHAIR", "CLOSE", "SPLIT", "WORLD"],
+  "presenter_share": 0.5,
+  "language": "en",
+  "spelling_not": [],
+  "fps": 25,
+  "min_height": 2160,
+  "lufs": -14,
+  "true_peak": -1,
+  "longest_still": 8,
+  "whisper": "small"
+}

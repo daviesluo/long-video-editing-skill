@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "long-video-editing: an agent skill for long presenter-led films"
+message: "If you use this skill or build on it, please cite it."
+type: software
+authors:
+  - family-names: Luo
+    given-names: Zheng
+    alias: Davies Luo
+repository-code: "https://github.com/daviesluo/long-video-editing-skill"
+license: Apache-2.0
+version: "0.1"
+date-released: "2026-12-22"
+abstract: >-
+  An agent skill and toolkit for producing long horizontal videos with a
+  presenter on camera: subject, research with a fact log, script, title and
+  thumbnail, filming at home, choosing and cutting takes, picture, sound,
+  captions, checks, independent review, release and what to learn from it.

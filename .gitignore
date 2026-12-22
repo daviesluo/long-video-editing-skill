@@ -1,0 +1,6 @@
+# A private deny-list for bin/selftest.sh, kept out of the repository by design.
+bin/denylist.local
+__pycache__/
+.venv/
+.DS_Store
+*.onnx

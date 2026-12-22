@@ -1,0 +1,86 @@
+# 3. The script
+
+A long film is kept or lost in the writing. Nothing done later repairs a
+chapter nobody needed.
+
+## The argument first
+
+Write one sentence: "People think ..., but ..., which means ...". Then the
+chapters as questions, each one opened by the answer to the one before. If two
+chapters can change places, there is no argument yet, only a list.
+
+- 2,500 to 3,900 spoken words for 17 to 26 minutes at 150 a minute.
+- Eight to ten chapters, most under three and a half minutes.
+- **One object runs through the film** and carries the argument: it is shown in
+  the opening, changes its meaning in the middle and is handed to the viewer at
+  the end.
+- **One chapter asks whether it is true**, with the critics by name and their
+  best evidence. It comes after the viewer has started to believe.
+- The idea is taken to **a second case** the source does not mention.
+- The end is a question with two decent answers, not a summary.
+
+## The first minute
+
+Measured on student videos, the first 3 per cent loses more people than any
+other stretch (36.6 per cent of sessions, Kim et al. 2014,
+https://up.csail.mit.edu/other-pubs/las2014-juhokim-peaks.pdf). YouTube calls
+half or more of the audience still there at 30 seconds above typical and says
+that the opening has to match the title and thumbnail
+(https://support.google.com/youtube/answer/9314415).
+
+1. **The first sentence is the promise of the title and thumbnail**, as the
+   strangest verified fact about it. If the title names a person, that person's
+   name is in it. If the thumbnail shows their words, the presenter
+   says those words.
+2. **One sentence of introduction** straight after that first beat: the
+   presenter's name, the channel's name, what happens here. Not before it, and
+   no title card.
+3. The two or three facts without which the story cannot be followed. Three
+   attributions in a row are a news bulletin: keep one here and move the rest
+   to where they are used.
+4. The question, and the book or idea that answers it, by about 40 seconds.
+5. "This is about you", with something to do, by about 90 seconds.
+
+The best joke or the strangest detail of the whole film belongs in the first
+minute. If it is at minute four, move it. The first draft's opening is almost
+always the background; look for the film's real first line further down.
+
+## Keeping them
+
+- **Something the viewer does early** (a test, a guess, a choice) and gets
+  back at the end. It must work without a pen and pay something at once.
+- Every chapter ends on a fact or a question that makes the next necessary,
+  never on "now let's look at".
+- After each hard idea, a person. After each story, one line saying what it
+  proved.
+- The person who brought the viewers in does not vanish for eight minutes.
+  Bring them back, or say when they return.
+- Name in the notes what goes first if the cut runs long, and what never goes.
+
+## Written for the ear
+
+Read it aloud, or have it read cold.
+
+- One idea a sentence. Over 32 words is two sentences.
+- Contractions, plain verbs, the presenter's own spelling and idiom. No phrase
+  that nobody says.
+- The name before the pronoun, in full the first time, and again when a chapter
+  has passed.
+- Attribute before the claim: "The Times reported that", not after it.
+- A number arrives with something to hold it against, and one number a sentence.
+- One joke a minute, never at the expense of somebody who was hurt.
+- **An unclear word is replaced, not explained.** A sentence the owner cannot
+  follow at first hearing is rewritten, however good it looks.
+- **Regional meanings**: check that a word does not mean something else to half
+  the audience ("mad" is crazy in London and angry in Chicago).
+- Leave one or two short lines for the presenter's own true words. Nobody
+  writes them for the presenter, and either can be skipped.
+
+## The file
+
+`templates/script.md`. A paragraph that opens with a frame name is a block, one
+thing to film. Under it, in italics, what is on screen and on which word it
+arrives. `tools/script.py plan` gives the times and the share of each frame,
+`check` holds the rules a machine can hold, `prompter` writes the reading copy.
+
+Two independent readers see it before anybody films it (`10-review-and-agents.md`).

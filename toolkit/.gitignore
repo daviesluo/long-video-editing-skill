@@ -1,0 +1,12 @@
+# Originals and renders stay off git; the scripts, cuts and records stay on it
+films/*/takes/*
+!films/*/takes/*.words.json
+films/*/out/
+films/*/source-book/*
+!films/*/source-book/README.md
+films/*/reference/*
+!films/*/reference/README.md
+*.onnx
+.env
+.venv/
+__pycache__/
