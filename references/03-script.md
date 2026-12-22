@@ -90,5 +90,8 @@ transcript**, section by section: which of the two does it better, and what of
 its material is worth having. Whatever comes over is checked at the source
 first (a retelling adds details the book does not have), rewritten in this
 film's voice, and paid for with a named cut. The film's `verification.md` lists
-what was taken and what was left out, with the reasons. After a round of
+what was taken and what was left out, with the reasons. The list of what was
+left out goes to the owner with the script: scenes from the subject's own life
+(an accident, a brother or sister, the others who did the same) are often what
+the owner wants back, because they are what a viewer remembers. After a round of
 additions the audit is run again: new passages are where the errors are.
