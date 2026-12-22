@@ -26,4 +26,8 @@ same turn that a fault is found.
 | A headline ran under the hair at full size and was not seen at a glance | Measured collisions, then eyes | `cover.py` |
 | Words of the owner were remembered in one place and broken in another | Written down in the same turn, then searched for | `00` |
 | The reading copy had two blanks marked "your own words", block numbers and stage directions; the owner wanted something to read straight out | Only words to be said | `script.py check` and `prompter`, the self-test |
+| Quotation marks were added to a slip and its first line touched the paper's edge; the tool measured the slip and not the words on it | Words are measured inside their paper | `cover.py`, the self-test |
+| Eleven drafts were polished for words while nearly half of the film was the presenter in a chair with nothing beside them, and nineteen stretches of 47 s or more had no picture named | The picture plan is reviewed with the words, against the shares in the plan | `script.py plan` and `check` (`bare_seconds`) |
+| A passage said "he'd lost his son in a duel" before saying a duel was coming, and "he" was the wrong man | A cold reader asks of every "he", "she", "they": who was named last? | the last review |
+| A bridge promised the answer to one question and the next eight minutes answered another | A bridge names what the next chapter gives | the last review |
 | The owner was sent the crew's script file and could not follow it | A clean version in the owner's language | `03` |

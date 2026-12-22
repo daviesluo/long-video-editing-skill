@@ -7,7 +7,7 @@
 
 Writes <name>.png (1920x1080), <name>.jpg and <name>-small.png (the sizes it is
 really seen at), and measures the layout: every headline line inside the frame,
-clear of the face ("keep_clear") and of the bottom right corner, where the
+every line on a slip inside its paper, the headline clear of the face ("keep_clear") and of the bottom right corner, where the
 player prints the length. templates/cover.json shows every field.
 """
 import base64, html, io, json, math, mimetypes, os, re, shutil, subprocess, sys, tempfile
@@ -55,7 +55,7 @@ def cutout(m, base):
 def slip(s):
     """A torn slip of paper with somebody's own words, marked by hand."""
     fs = s['size']; mark = s.get('mark')
-    rows = ''.join(f'<div style="width:max-content;padding:0 16px 6px;margin:0 0 6px -10px;' + (f'background:linear-gradient({mark},{mark}) 0 62%/100% 74% no-repeat' if mark else '') + f'">{html.escape(l)}</div>' for l in s['lines'])
+    rows = ''.join(f'<div class=row style="width:max-content;padding:0 16px 6px;margin:0 0 6px -10px;' + (f'background:linear-gradient({mark},{mark}) 0 62%/100% 74% no-repeat' if mark else '') + f'">{html.escape(l)}</div>' for l in s['lines'])
     return f'''<div class="a obj" data-name="the slip" style="left:{s['x']}px;top:{s['y']}px;width:{s['w']}px;z-index:{s.get('z', 12)};transform:rotate({s.get('rotate', -2.5)}deg);filter:drop-shadow(10px 14px 0 rgba(0,0,0,.36))"><div style="background:{s.get('paper', '#FBF9F3')};padding:30px 44px;clip-path:polygon(0 3%,14% 0,38% 2.5%,66% 0,100% 2%,99.3% 40%,100% 100%,72% 97.5%,45% 100%,20% 97.6%,0 100%,.6% 52%);font:400 {fs}px/1.08 {'F_text' if s.get('own_font', True) else 'F_head'},Georgia,serif;color:{s.get('ink', '#1D1B18')}">{rows}</div></div>'''
 
 
@@ -69,7 +69,7 @@ def page(c, base):
     if c.get('floor'): out.append(f'<svg class=a width={W} height={H} style="z-index:3"><path d="M0 {c["floor"]["y"]}L640 {c["floor"]["y"]-22}L1300 {c["floor"]["y"]-6}L1920 {c["floor"]["y"]-30}V{H}H0Z" fill="{c["floor"]["color"]}"/></svg>')
     for m in c.get('cutouts', []): out.append(f'<img class="a{" obj" if m.get("name") else ""}" data-name="{html.escape(m.get("name", ""))}" src="{cutout(m, base)}" style="left:{m["x"]}px;top:{m["y"]}px;height:{m["h"]}px;z-index:{m.get("z", 2)};filter:drop-shadow(14px 14px 0 rgba(0,0,0,.28))">')
     out += [book(b, base) for b in c.get('books', [])] + [slip(s) for s in c.get('slips', [])]
-    js = "addEventListener('load',()=>{const r=e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(Math.round)};const p=document.createElement('pre');p.id='m';p.textContent=JSON.stringify([...document.querySelectorAll('.line,.obj')].map(e=>({n:e.dataset.name||e.textContent,b:(()=>{if(!e.classList.contains('line'))return r(e);const g=document.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(Math.round)})(),t:e.classList.contains('line'),c:e.classList.contains('line')?[...e.textContent].map((x,i)=>{const g=document.createRange();g.setStart(e.firstChild,i);g.setEnd(e.firstChild,i+1);const b=g.getBoundingClientRect();return[x,b.left,b.top,b.right,b.bottom]}):[]})));p.style.display='none';document.body.append(p)})"
+    js = "addEventListener('load',()=>{const r=e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(Math.round)};const p=document.createElement('pre');p.id='m';p.textContent=JSON.stringify([...document.querySelectorAll('.line,.obj')].map(e=>({n:e.dataset.name||e.textContent,b:(()=>{if(!e.classList.contains('line'))return r(e);const g=document.createRange();g.selectNodeContents(e);const b=g.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(Math.round)})(),t:e.classList.contains('line'),s:[...e.querySelectorAll('.row')].map(q=>[q.textContent,q.offsetLeft+q.offsetWidth,e.offsetWidth]),c:e.classList.contains('line')?[...e.textContent].map((x,i)=>{const g=document.createRange();g.setStart(e.firstChild,i);g.setEnd(e.firstChild,i+1);const b=g.getBoundingClientRect();return[x,b.left,b.top,b.right,b.bottom]}):[]})));p.style.display='none';document.body.append(p)})"
     return f'<!doctype html><meta charset=utf8><style>{css}*{{box-sizing:border-box}}body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;position:relative;background:{c["ground"]}}}.a{{position:absolute}}</style>{"".join(out)}<script>{js}</script>'
 
 
@@ -92,6 +92,8 @@ def judge(boxes, c):
                 if overlap(b['b'], k['box']): bad.append(f'"{b["n"]}" runs into {k["name"]}')
             for o in boxes:
                 if not o['t'] and any(overlap(k, o['b']) for k in ink(b)): bad.append(f'"{b["n"]}" runs into {o["n"]}')
+        for text, right, paper in b.get('s', []):
+            if right > paper - 14: bad.append(f'"{text}" runs to the edge of its slip')
         if overlap(b['b'], STAMP) and (b['t'] or b['n'] == 'the slip'): bad.append(f'"{b["n"]}" sits under the printed length, bottom right')
     if max(l['size'] for l in c['headline']) < 200: bad.append('no word is 200 px or more: nothing to read at the size of a phone list')
     return bad

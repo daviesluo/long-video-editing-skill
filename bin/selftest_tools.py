@@ -54,6 +54,7 @@ t('an instruction inside the words fails', len(S.check(S.parse(SCRIPT.replace('Y
 t('a missing row fails', S.check(ch, cfg, row(1, 'Read'))[0], ['[2] has no row in verification.md'])
 t('an open row fails', S.check(ch, cfg, row(1, 'Open') + row(2, 'Read'))[0], ['[1] is still open in verification.md'])
 t('a promise missing from the opening fails', len(S.check(ch, {**cfg, 'opening_must_say': ['Ada Smith', 'the lawyer']})[0]), 1)
+t('a stretch with no picture named is reported', [any('no picture named' in x for x in S.check(ch, {**cfg, 'bare_seconds': k})[1]) for k in (45, 1)], [False, True])
 t('a film that is too short fails', len(S.check(ch, S.DEFAULTS)[0]), 1)
 t('too little of the presenter fails', len(S.check(ch, {**cfg, 'presenter_frames': ['CHAIR']})[0]), 1)
 t('numbers are compared as words', (T.norm('2,500'), T.norm('1998')), ('two thousand five hundred'.split(), 'one thousand nine hundred and ninety eight'.split()))
@@ -92,6 +93,8 @@ box = lambda name, b, line=True: {'n': name, 'b': b, 't': line}
 c = {'headline': [{'text': 'Two words', 'size': 220}], 'keep_clear': [{'name': 'the face', 'box': [1000, 0, 1500, 600]}]}
 t('a clear thumbnail passes', V.judge([box('Two words', [60, 40, 900, 250])], c), [])
 t('a headline on the face fails', V.judge([box('Two words', [60, 40, 1100, 250])], c), ['"Two words" runs into the face'])
+slip = lambda right: {**box('the slip', [600, 650, 1500, 1000], False), 's': [['his words', right, 900]]}
+t('words inside their slip pass, words at its edge fail', [len(V.judge([slip(r)], c)) for r in (820, 890)], [0, 1])
 t('a line under the printed length fails', len(V.judge([box('Two words', [1300, 990, 1880, 1060])], c)), 1)
 tail = [['r', 60, 40, 200, 250], ['y', 700, 40, 900, 250]]; low = box('the chair', [50, 215, 400, 700], False)
 t('an object may stand beside the tail of a y, under the other letters', V.judge([{**box('Two words', [60, 40, 900, 250]), 'c': tail}, low], c), [])

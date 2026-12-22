@@ -21,7 +21,7 @@ REF = re.compile(r'\s*\[(\d+)\]')
 DEFAULTS = {
     'pace_wpm': 150, 'minutes': [15, 26], 'chapter_minutes': 3.5, 'block_words': 110,
     'sentence_words': 32, 'presenter_frames': ['CHAIR', 'CLOSE', 'SPLIT', 'WORLD'],
-    'presenter_share': 0.5, 'opening_words': 150, 'say': {}, 'opening_must_say': [],
+    'presenter_share': 0.5, 'bare_seconds': 45, 'opening_words': 150, 'say': {}, 'opening_must_say': [],
     'spelling_not': [], 'credits': [], 'title': '', 'language': 'en',
 }
 
@@ -133,6 +133,14 @@ def check(chapters, cfg, verification=None, title=''):
         for w in cfg['spelling_not']:
             if re.search(r'\b' + re.escape(w) + r'\b', b['text'], re.I):
                 err.append(f'block {b["n"]}: "{w}" is spelled another way in this series')
+    run = []
+    for b in blocks + [None]:
+        if b and not b['notes']:
+            run.append(b); continue
+        s = sum(count[x['n']] for x in run) / wpm * 60
+        if s > cfg['bare_seconds']:
+            warn.append(f'blocks {run[0]["n"]} to {run[-1]["n"]}: {s:.0f} s with no picture named')
+        run = []
     seen = sum(count[b['n']] for b in blocks if b['frame'] in cfg['presenter_frames'])
     if total and seen / total < cfg['presenter_share']:
         err.append(f'the presenter is on screen for {seen/total:.0%} of the words (at least {cfg["presenter_share"]:.0%})')

@@ -85,6 +85,11 @@ thing to film. Under it, in italics, what is on screen and on which word it
 arrives. `tools/script.py plan` gives the times and the share of each frame,
 `check` holds the rules a machine can hold, `prompter` writes the reading copy.
 
+The pictures are part of the draft, not of the edit. Before a draft is called
+finished, the shares are compared with the plan's and no stretch over 45
+seconds is without a picture (`check` lists them): a script polished for its
+words alone drifts into the presenter talking in a chair.
+
 This file is for the crew. **The owner is not sent it**: its frame names, row
 numbers and notes are noise to anybody else. The owner gets the reading copy,
 and a clean version to judge it by: chapters and times, the words, what is on
