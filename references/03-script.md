@@ -84,3 +84,11 @@ arrives. `tools/script.py plan` gives the times and the share of each frame,
 `check` holds the rules a machine can hold, `prompter` writes the reading copy.
 
 Two independent readers see it before anybody films it (`10-review-and-agents.md`).
+
+**Where there is a reference film, the finished draft is read against its full
+transcript**, section by section: which of the two does it better, and what of
+its material is worth having. Whatever comes over is checked at the source
+first (a retelling adds details the book does not have), rewritten in this
+film's voice, and paid for with a named cut. The film's `verification.md` lists
+what was taken and what was left out, with the reasons. After a round of
+additions the audit is run again: new passages are where the errors are.
