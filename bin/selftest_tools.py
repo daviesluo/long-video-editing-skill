@@ -32,7 +32,7 @@ Notes nobody reads aloud.
 
 ## 1. The end
 
-**CHAIR.** *(own words: what you would have done)*
+**CHAIR.** You would have waited too.
 
 **SPLIT.** You're filled with energy.
 You talk fast.
@@ -42,14 +42,15 @@ ch = S.parse(SCRIPT); b = [x for c in ch for x in c['blocks']]
 t('chapters and blocks are found', ([c['title'] for c in ch], len(b)), (['Cold open', 'The end'], 4))
 t('what is said leaves out notes, marks and references', b[0]['text'], 'In 1998 the painter Ada Smith sold "nothing at all." Three days later, he came back. It cost 2,500 pounds.')
 t('references are kept with their block', [x['refs'] for x in b], [[1], [2], [], [2]])
-t('own words are known', [x['own'] for x in b], [False, False, True, False])
 t('a sentence that ends in a quotation keeps its closing mark', S.sentences(b[0]['text'])[0].endswith('all."'))
-p = S.prompter(ch, dict(S.DEFAULTS))
-t('the prompter: stress, beat, no references, no notes', ('HE came back. (beat)' in p, '[1]' in p, 'picture note' in p, 'YOUR OWN WORDS: what you would have done' in p), (True, False, False, True))
+p = S.prompter(ch)
+t('the prompter holds nothing but the words said', (' '.join(p.split()) == ' '.join(x['text'] for x in b), [m for m in ('(', '[', '*', '---', '==', 'Cold open') if m in p]), (True, []))
+t('a pause is an empty line', 'he came back.\n\nIt cost' in p)
 t('the prompter keeps a list line by line', "energy.\nYou talk fast.\nYou like" in p)
 cfg = {**S.DEFAULTS, 'minutes': [0, 1]}
 row = lambda i, s: f'| {i} | claim | {s} | source |\n'
 t('a clean script passes', S.check(ch, cfg, row(1, 'Read') + row(2, 'Read'))[0], [])
+t('an instruction inside the words fails', len(S.check(S.parse(SCRIPT.replace('You would have waited too.', '*(own words: what you would do)*')), cfg, row(1, 'Read') + row(2, 'Read'))[0]), 2)
 t('a missing row fails', S.check(ch, cfg, row(1, 'Read'))[0], ['[2] has no row in verification.md'])
 t('an open row fails', S.check(ch, cfg, row(1, 'Open') + row(2, 'Read'))[0], ['[1] is still open in verification.md'])
 t('a promise missing from the opening fails', len(S.check(ch, {**cfg, 'opening_must_say': ['Ada Smith', 'the lawyer']})[0]), 1)
@@ -69,9 +70,9 @@ def read(texts, t0=0.0):
 
 s1 = S.sentences(b[0]['text']); s2 = S.sentences(b[1]['text']); s4 = b[3]['text']
 A = read(['one', s1[0], 'Three days later, Three days later, he came back.', 'It cost 2,500 pounds.', 'two', s2[0], 'She said she had been waiting for something.'], 1)
-B = read(['two', *s2], 1)
+B = read(['two', *s2, b[2]['text']], 1)
 us, cands, chain = T.match(ch, {'a': A, 'b': B})
-t('the good reading of a fluffed sentence is taken from the other take', chain[-2]['take'] if len(chain) > 1 and chain[-2] else None, 'b')
+t('the good reading of a fluffed sentence is taken from the other take', chain[-3]['take'] if len(chain) > 2 and chain[-3] else None, 'b')
 t('what nobody said is on the list', [u['text'] for u, c in zip(us, chain) if c is None], [s4])
 segs = T.segments(us, chain, {'a': A, 'b': B})
 t('a false start is left out', any('later, Three' in ' '.join(w['w'] for w in g['words']) for g in segs), False)

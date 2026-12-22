@@ -28,7 +28,7 @@ a person talking to you.
    the sun, with the lamps off.
 
 `templates/filming-guide.md` is the page for the presenter. Give it in their
-language, on one page, with the block numbers that need special care.
+language, on one page, with how to say the hard names.
 
 ## The test minute
 
@@ -39,8 +39,9 @@ fault found after the shoot costs the shoot.
 
 ## In the reading
 
-- The block number, a second's pause, the words. The number is how takes find
-  their place.
+- The reading copy (`script.py prompter`) holds the words to be said and nothing
+  else, and is read as it stands. Nobody says a number: takes find their place
+  by the words.
 - Three good takes of each block. After a slip, two seconds of silence and the
   sentence from its start.
 - The presenter's own phrasing wins over the script's, if it says the same

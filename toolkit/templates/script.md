@@ -29,8 +29,7 @@ And why it is about the person watching.
 **SPLIT.** A test, a guess or a choice that needs no pen. It is paid off in the
 last chapter.
 
-**CLOSE.** *(own words: something true about the presenter, which nobody writes
-for them)*
+**CLOSE.** One short line that lets the viewer off the hook.
 
 ## 2. The idea at work
 

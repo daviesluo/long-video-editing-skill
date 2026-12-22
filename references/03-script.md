@@ -73,8 +73,10 @@ Read it aloud, or have it read cold.
   follow at first hearing is rewritten, however good it looks.
 - **Regional meanings**: check that a word does not mean something else to half
   the audience ("mad" is crazy in London and angry in Chicago).
-- Leave one or two short lines for the presenter's own true words. Nobody
-  writes them for the presenter, and either can be skipped.
+- **Every line is finished and can be read as it stands.** No blank for the
+  presenter to fill, no instruction, bracket, number or heading in the reading
+  copy. A fact about the presenter is not invented either: write a line that is
+  true of anybody ("I'm not telling you mine").
 
 ## The file
 
@@ -82,6 +84,12 @@ Read it aloud, or have it read cold.
 thing to film. Under it, in italics, what is on screen and on which word it
 arrives. `tools/script.py plan` gives the times and the share of each frame,
 `check` holds the rules a machine can hold, `prompter` writes the reading copy.
+
+This file is for the crew. **The owner is not sent it**: its frame names, row
+numbers and notes are noise to anybody else. The owner gets the reading copy,
+and a clean version to judge it by: chapters and times, the words, what is on
+screen in plain language, and a translation if the owner thinks in another
+language than the film's.
 
 Two independent readers see it before anybody films it (`10-review-and-agents.md`).
 

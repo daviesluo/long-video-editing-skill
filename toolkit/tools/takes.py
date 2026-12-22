@@ -184,14 +184,13 @@ def match(chapters, takes):
     return us, cands, pick(us, cands)
 
 
-def report(us, cands, chain, own):
+def report(us, cands, chain):
     miss = [u for u, c in zip(us, chain) if c is None]
     weak = [(u, c) for u, c in zip(us, chain) if c and c['score'] < 0.95]
     L = ['# Takes', '', f'{len(us)} sentences, {len(us) - len(miss)} found, {len(miss)} not yet said, {len(weak)} said differently.', '', '## To film again', '']
     L += [f'- block {u["block"]}: {u["text"]}' for u in miss] or ['Nothing.']
     L += ['', '## Said differently: keep, or film again', '']
     L += [f'- block {u["block"]}, {c["take"]} {c["in"]:.1f} s ({c["score"]:.0%}). Script: {u["text"]} Said: {c["said"]}' for u, c in weak] or ['Nothing.']
-    if own: L += ['', "## The presenter's own words", '', 'Not in the script, so not matched. Find them after these blocks and add them to cut.json: ' + ', '.join(map(str, own)) + '.']
     L += ['', '## Every reading', '', '| Block | Sentence | Picked | Others |', '|---|---|---|---|']
     f = lambda c: f'{c["take"]} {c["in"]:.1f} s {c["score"]:.0%}'
     for u, cs, c in zip(us, cands, chain):
@@ -218,8 +217,7 @@ def main(argv):
     us, cands, chain = match(ch, takes); segs = segments(us, chain, takes)
     name = {p.stem: str(p.relative_to(film)) for p in files}
     for g in segs: g['src'] = name.get(g['take'], g['take'])
-    own = [b['n'] for c in ch for b in c['blocks'] if b['own']]
-    (film / 'takes.md').write_text(report(us, cands, chain, own), encoding='utf-8')
+    (film / 'takes.md').write_text(report(us, cands, chain), encoding='utf-8')
     if (film / 'cut.json').exists():
         (film / 'cut.new.json').write_text(json.dumps(segs, ensure_ascii=False, indent=1)); print('cut.json is already there and may carry hand edits: wrote cut.new.json')
     else: (film / 'cut.json').write_text(json.dumps(segs, ensure_ascii=False, indent=1))

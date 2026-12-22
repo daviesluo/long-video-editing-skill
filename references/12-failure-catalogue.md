@@ -25,3 +25,5 @@ same turn that a fault is found.
 | Closing quotation marks disappeared from captions where a quotation ended a sentence | Shown words equal the script's words | the self-test |
 | A headline ran under the hair at full size and was not seen at a glance | Measured collisions, then eyes | `cover.py` |
 | Words of the owner were remembered in one place and broken in another | Written down in the same turn, then searched for | `00` |
+| The reading copy had two blanks marked "your own words", block numbers and stage directions; the owner wanted something to read straight out | Only words to be said | `script.py check` and `prompter`, the self-test |
+| The owner was sent the crew's script file and could not follow it | A clean version in the owner's language | `03` |

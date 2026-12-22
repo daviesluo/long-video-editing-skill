@@ -15,7 +15,8 @@ import json, re, sys
 from pathlib import Path
 
 FRAME = re.compile(r'^\*\*([A-Z][A-Z ]*)\.\*\*\s*')
-OWN = re.compile(r'\*\(her own words[^)]*\)\*|\*\(own words[^)]*\)\*', re.I)
+# anything in brackets that is not a pause or a reference is an instruction, and she would have to read it
+PLACEHOLDER = re.compile(r'\*\((?!beat\)\*)[^)]*\)\*|\[(?!\d+\])[^\]]*\]')
 REF = re.compile(r'\s*\[(\d+)\]')
 DEFAULTS = {
     'pace_wpm': 150, 'minutes': [15, 26], 'chapter_minutes': 3.5, 'block_words': 110,
@@ -35,7 +36,7 @@ def config(film):
 
 
 def parse(text):
-    """-> [{title, blocks: [{n, frame, text, notes, refs, own}]}]"""
+    """-> [{title, blocks: [{n, frame, text, notes, refs}]}]"""
     at = re.search(r'^## ', text, re.M)
     if not at:
         raise SystemExit('the script has no chapter ("## ...")')
@@ -51,7 +52,7 @@ def parse(text):
                 continue
             m = FRAME.match(q)
             note = q.startswith('*') and not q.startswith('**') and q.endswith('*') \
-                and not re.match(r'^\*\((beat|her own|own)', q, re.I)
+                and not re.match(r'^\*\(', q, re.I)
             if m:
                 n += 1
                 ch['blocks'].append({'n': n, 'frame': m.group(1), 'raw': q[m.end():], 'notes': []})
@@ -65,14 +66,13 @@ def parse(text):
     for ch in chapters:
         for b in ch['blocks']:
             b['refs'] = [int(x) for x in REF.findall(b['raw'])]
-            b['own'] = bool(OWN.search(b['raw']))
             b['text'] = spoken(b['raw'])
     return chapters
 
 
 def spoken(raw):
     """Only what is said aloud."""
-    s = REF.sub('', OWN.sub('', raw))
+    s = REF.sub('', raw)
     s = re.sub(r'\*\([^)]*\)\*', '', s)
     s = re.sub(r'\*+', '', s)
     return re.sub(r'\s+', ' ', s).strip()
@@ -88,28 +88,22 @@ def sentences(s):
     return [p.strip() for p in parts if p.strip()]
 
 
-def prompter(chapters, cfg, raw_title=''):
-    out = [cfg['title'] or raw_title,
-           'Say the block number, pause a second, then read. (beat) is a one-second pause.',
-           'CAPITALS: lean on the word.']
-    if cfg['say']:
-        out.append(' '.join(f'{k}: {v}.' for k, v in cfg['say'].items()))
+def prompter(chapters):
+    """The reading copy: the words to be said and nothing else. No title, block
+    number, heading, bracket or mark; an empty line is a breath."""
+    out = []
     for ch in chapters:
-        out += ['', '=' * 46, ch['title'].upper(), '=' * 46]
         for b in ch['blocks']:
-            t = REF.sub('', b['raw'])
-            t = OWN.sub(lambda m: '[YOUR OWN WORDS: ' + re.sub(r'^\*\((?:her )?own words:?\s*|\)\*$', '', m.group(0), flags=re.I) + '. One true sentence, or skip it.]', t)
-            t = re.sub(r'\*\(([^)]*)\)\*', r'(\1)', t)
-            t = re.sub(r'(?<![\w*])\*([a-z]+)\*(?![\w*])', lambda m: m.group(1).upper(), t)
+            t = re.sub(r'\s*\*\(beat\)\*\s*', '\n\n', REF.sub('', b['raw']))
             t = re.sub(r'\*+', '', t)
-            paras = []
             for q in re.split(r'\n\s*\n', t):
-                ls = [x.strip() for x in q.split('\n')]
+                ls = [x.strip() for x in q.split('\n') if x.strip()]
+                if not ls:
+                    continue
                 # a list the presenter reads line by line keeps its lines
-                paras.append('\n'.join(ls) if len(ls) > 2 and all(len(x) < 90 for x in ls) and
-                             sum(x.endswith(('.', '?', '!')) for x in ls) >= len(ls) - 1 else ' '.join(ls))
-            out += ['', f'--- {b["n"]:02d} ---', '\n\n'.join(paras).strip()]
-    return '\n'.join(out) + '\n'
+                out.append('\n'.join(ls) if len(ls) > 2 and all(len(x) < 90 for x in ls) and
+                           all(x.endswith(('.', '?', '!')) for x in ls) else ' '.join(ls))
+    return '\n\n'.join(out) + '\n'
 
 
 def check(chapters, cfg, verification=None, title=''):
@@ -128,7 +122,9 @@ def check(chapters, cfg, verification=None, title=''):
     for b in blocks:
         if count[b['n']] > cfg['block_words']:
             warn.append(f'block {b["n"]} is {count[b["n"]]} words: two things to film, not one')
-        if not b['text'] and not b['own']:
+        for x in PLACEHOLDER.findall(b['raw']):
+            err.append(f'block {b["n"]}: "{x[:50]}" is an instruction, not words to say')
+        if not b['text']:
             err.append(f'block {b["n"]} has no words')
         for s in sentences(b['text']):
             k = len(words(s))
@@ -180,7 +176,7 @@ def main(argv):
     if argv[0] == 'prompter':
         (film / 'out').mkdir(exist_ok=True)
         p = film / 'out' / 'teleprompter.txt'
-        p.write_text(prompter(ch, cfg, title), encoding='utf-8'); print(p)
+        p.write_text(prompter(ch), encoding='utf-8'); print(p)
         return 0
     if argv[0] == 'plan':
         t = 0; frames = {}

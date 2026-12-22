@@ -21,14 +21,13 @@ teleprompter app right beside the lens, a large window in daylight.
 
 **Read**
 
-1. Say the block number, wait a second, then read. Three takes you like.
+1. Read it straight through, as it stands. An empty line is a breath. Three
+   takes you like of each passage.
 2. A slip: stop, wait two seconds, start that sentence again. Leave the
    camera running.
 3. Talk to one clever friend. If a sentence will not come out of your mouth,
    say it your way and tell the editor.
-4. `(beat)` is one second of silence. CAPITALS are leaned on.
-5. `[YOUR OWN WORDS]` is yours: one true sentence, or skip it.
-6. At the end, twenty seconds each of listening, looking left, looking right,
+4. At the end, twenty seconds each of listening, looking left, looking right,
    being amused. Then ten seconds of the empty, silent room.
 
 **First, one minute as a test.** Film the opening, send the original file and
