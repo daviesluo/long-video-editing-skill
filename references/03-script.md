@@ -18,6 +18,14 @@ chapters can change places, there is no argument yet, only a list.
   best evidence. It comes after the viewer has started to believe.
 - The idea is taken to **a second case** the source does not mention.
 - The end is a question with two decent answers, not a summary.
+- **The request to subscribe is written like any other line.** After the
+  question: what the channel does, in two or three short sentences; one request
+  (not like, share and bell as well); a true reason; a joke that belongs to this
+  film. No promise of how often films come, no figure the channel does not
+  have. Whether the next film is announced is the owner's choice: ask once, and
+  keep it in the series layer. There is no controlled test of wording or place;
+  one creator who added a reasoned reminder in the first third reports twice the
+  subscribers, so try that once there are regular viewers to remind.
 
 ## The first minute
 

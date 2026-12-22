@@ -41,5 +41,5 @@ last chapter.
 
 ## 4. What to do with it
 
-**CLOSE.** The payoff of chapter 1, a question with two decent answers, and
-what the next film is about.
+**CLOSE.** The payoff of chapter 1, a question with two decent answers, then
+what this channel does, and one request to subscribe.
