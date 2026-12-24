@@ -39,3 +39,7 @@ same turn that a fault is found.
 | A hat floated down a river, as a joke, a minute and a half after five deaths at sea | The minutes after a death are searched, pictures too | the last reader |
 | The key quotation was in quotation marks in one outlet's sub-heading only | Find it inside a full quotation, or report it | the last reader |
 | A pronunciation note read as another word, one line before that word was an insult | Notes are read aloud too | the last reader |
+| A law was quoted in the present tense; the act named one block earlier had amended that very section a month before | Laws, prices and posts are read as they stand today, and quoted to the end of the clause | the last reader |
+| "Who would save 28 cents" was said of what a thing lost, not of what stopping it saves | A figure keeps the name its source gives it | the last reader |
+| The first cut named in the notes would have left the person in the title away for nearly nine minutes | Every planned cut is timed before it is planned | the last reader |
+| Thumbnail words that were the book's claim read, beside a large face, as a verdict on that person | Read the words once more as an accusation; make the thing they are about the second largest thing in the picture | the last reader |

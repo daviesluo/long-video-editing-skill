@@ -75,6 +75,8 @@ always the background; look for the film's real first line further down.
 - The person who brought the viewers in does not vanish for eight minutes.
   Bring them back, or say when they return.
 - Name in the notes what goes first if the cut runs long, and what never goes.
+  Take the cut on paper first: with it gone, is the person who brought the
+  viewers in still never away for eight minutes?
 
 ## Written for the ear
 
@@ -84,7 +86,8 @@ Read it aloud, or have it read cold.
 - Contractions, plain verbs, the presenter's own spelling and idiom. No phrase
   that nobody says.
 - The name before the pronoun, in full the first time, and again when a chapter
-  has passed.
+  has passed. The author of the book is the usual victim: "he says" after any
+  other man's name is that man.
 - Attribute before the claim: "The Times reported that", not after it.
 - A number arrives with something to hold it against, and one number a sentence.
 - One joke a minute, never at the expense of somebody who was hurt. After a

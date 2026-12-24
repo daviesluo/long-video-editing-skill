@@ -48,9 +48,9 @@ new to it, each on the exact file that is about to be used.
 ## Brief: the last reader of the script
 
 Somebody who has not seen a draft, on the strongest model at hand, after both
-audits are settled. It is worth its cost: on the first two films it was counted
-on, it found four faults that had to be fixed, after two audits had passed the
-script.
+audits are settled. It is worth its cost: on the first three films it was
+counted on, it found six faults that had to be fixed, after two audits had
+passed each script.
 
 > You are the last reader before the owner. First read the words only, once, as
 > a listener, before you open anything else; note where your mind wanders and
