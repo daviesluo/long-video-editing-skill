@@ -17,6 +17,12 @@ chapters can change places, there is no argument yet, only a list.
 - **One chapter asks whether it is true**, with the critics by name and their
   best evidence. It comes after the viewer has started to believe.
 - The idea is taken to **a second case** the source does not mention.
+- **The title's question gets a plain answer near the end**, in a sentence that
+  repeats the question. Facts that let a viewer work it out are not an answer.
+  If the script cannot answer it, the research is not finished.
+- **An objection is offered as the film's own only after the source has been
+  searched for it.** Good authors have usually raised it themselves. Give their
+  best answer, then say what is left of the objection.
 - The end is a question with two decent answers, not a summary.
 - **The request to subscribe is written like any other line.** After the
   question: what the channel does, in two or three short sentences; one request
@@ -56,7 +62,12 @@ always the background; look for the film's real first line further down.
 ## Keeping them
 
 - **Something the viewer does early** (a test, a guess, a choice) and gets
-  back at the end. It must work without a pen and pay something at once.
+  back at the end. It must work without a pen and pay something at once. Work it
+  through for every answer a viewer can give, the generous and the odd ones
+  too: each gets a line, and none is told something false about itself.
+- **A sum the viewer has to follow by ear** is done with one round number at a
+  time and in the order the money moves, then read to somebody who has not seen
+  it.
 - Every chapter ends on a fact or a question that makes the next necessary,
   never on "now let's look at".
 - After each hard idea, a person. After each story, one line saying what it
@@ -76,7 +87,9 @@ Read it aloud, or have it read cold.
   has passed.
 - Attribute before the claim: "The Times reported that", not after it.
 - A number arrives with something to hold it against, and one number a sentence.
-- One joke a minute, never at the expense of somebody who was hurt.
+- One joke a minute, never at the expense of somebody who was hurt. After a
+  death, the next two minutes are searched for jokes, figures of speech and
+  pictures that touch how it happened.
 - **An unclear word is replaced, not explained.** A sentence the owner cannot
   follow at first hearing is rewritten, however good it looks.
 - **Regional meanings**: check that a word does not mean something else to half
@@ -85,6 +98,17 @@ Read it aloud, or have it read cold.
   presenter to fill, no instruction, bracket, number or heading in the reading
   copy. A fact about the presenter is not invented either: write a line that is
   true of anybody ("I'm not telling you mine").
+
+## Living people
+
+- **Whatever makes a person's statement true is said in words, at once.** Not in
+  small print, and not twenty minutes later.
+- **Read each minute as a clip.** The opening, and every stretch that names a
+  living person, will be cut out and posted alone: the sentence that keeps it
+  fair has to be inside it, not on either side.
+- Two people's names, or their pictures, are not set side by side if the
+  second makes an accusation out of the first.
+- A person's own line is not used as an admission about something else.
 
 ## The file
 

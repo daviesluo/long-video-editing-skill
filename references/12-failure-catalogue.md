@@ -31,3 +31,11 @@ same turn that a fault is found.
 | A passage said "he'd lost his son in a duel" before saying a duel was coming, and "he" was the wrong man | A cold reader asks of every "he", "she", "they": who was named last? | the last review |
 | A bridge promised the answer to one question and the next eight minutes answered another | A bridge names what the next chapter gives | the last review |
 | The owner was sent the crew's script file and could not follow it | A clean version in the owner's language | `03` |
+| A test with the viewer's own hand gave the wrong result to one kind of viewer; another had no line for those who gave the most | The test is worked through for every possible answer | the last reader |
+| The title asked why somebody could not do a thing; the film showed somebody else doing it and never said why | The question is answered in one sentence near the end | cold viewer, the last reader |
+| An objection was presented as the film's; the author makes it himself three paragraphs after the passage quoted | Search the source for the objection first | the last reader |
+| A sworn answer that was true was followed by "there's a footnote", and explained 21 minutes later: the first 48 seconds could be posted as an accusation of perjury | What makes it true is said at once, in words | the last reader |
+| An author's confession about one subject was used as if he conceded another | A line keeps the subject it had | fact checker |
+| A hat floated down a river, as a joke, a minute and a half after five deaths at sea | The minutes after a death are searched, pictures too | the last reader |
+| The key quotation was in quotation marks in one outlet's sub-heading only | Find it inside a full quotation, or report it | the last reader |
+| A pronunciation note read as another word, one line before that word was an insult | Notes are read aloud too | the last reader |

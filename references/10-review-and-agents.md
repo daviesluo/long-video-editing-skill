@@ -5,7 +5,7 @@ new to it, each on the exact file that is about to be used.
 
 | When | Who | Before |
 |---|---|---|
-| The script | a fact checker, then a cold viewer | anybody films it |
+| The script | a fact checker, then a cold viewer; when both are settled, a last reader on the final text | anybody films it |
 | The rough cut | the owner | any design |
 | The finished film | an exhaustive reviewer | the owner sees it |
 
@@ -44,6 +44,25 @@ new to it, each on the exact file that is about to be used.
 > (with its source) from what is craft lore and from your own opinion. Then the
 > last minute: would you subscribe, and at which word? For each change give the
 > exact words.
+
+## Brief: the last reader of the script
+
+Somebody who has not seen a draft, on the strongest model at hand, after both
+audits are settled. It is worth its cost: on the first two films it was counted
+on, it found four faults that had to be fixed, after two audits had passed the
+script.
+
+> You are the last reader before the owner. First read the words only, once, as
+> a listener, before you open anything else; note where your mind wanders and
+> what you had to hear twice. Then the rules, the script, its log, the finished
+> film it must match, the reference film it must beat, and the two audits, so as
+> not to repeat them. Check every claim at its source, never against the log,
+> and first of all what is new since the audits. Is each living person's own
+> answer given at its best, and early enough? Which 30 seconds would a hostile
+> account cut out? Has the author already answered our objection? Is the title's
+> question answered in a sentence? Has the law, the price or the post changed
+> since the source was written? Rank: must, should, leave. For each, the line,
+> the evidence and the exact replacement. Write the report as you go.
 
 ## Brief: the finished film
 
